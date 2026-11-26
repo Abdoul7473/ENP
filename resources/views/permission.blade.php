@@ -32,8 +32,8 @@
 
 
 <p style="font-size: 20px;"> <b>N° {{$permission->numero}}</b></p>
-<p style="font-size: 20px;">Une Autorisation de Sortie d'une Durée de <b> {{$permission->nombre_jour}}</b> jour, du 
-   <b> {{ \Carbon\Carbon::parse($permission->date_debut)->format('d/m/Y') }} </b> Au <b> {{ \Carbon\Carbon::parse($permission->date_fin)->format('d/m/Y') }} </b> </p>
+<p style="font-size: 20px;">Une Autorisation de Sortie d'une Durée de <b> {{$permission->nombre}}</b> jour, du 
+   <b> {{ \Carbon\Carbon::parse($permission->debut)->format('d/m/Y') }} </b> Au <b> {{ \Carbon\Carbon::parse($permission->fin)->format('d/m/Y') }} </b> </p>
 <p style="font-size: 20px;">Est Accordée A L' @if($permission->eleve->compagnie->corp->id == 4)
                             E/CP
                         @endif

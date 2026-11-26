@@ -143,6 +143,13 @@ export default {
                     permission: 'compagnie.read'
                 },
                 {
+                    icon: "mdi-database-outline",
+                    title: "Rapport",
+                    to: "rapport.index",
+                    disabled: this.$page.props.annee_encours ? true : false,
+                    permission: 'rapport.read'
+                },
+                {
                     icon: "mdi-account-group",
                     title: "Personnels",
                     to: "encadreur.index",
@@ -155,13 +162,6 @@ export default {
                     to: "permissionnaire.index",
                     disabled: this.$page.props.annee_encours ? true : false,
                     permission: 'permissionnaire.read'
-                },
-                {
-                    icon: "mdi-database-outline",
-                    title: "Rapport",
-                    to: "rapport.index",
-                    disabled: this.$page.props.annee_encours ? true : false,
-                    permission: 'rapport.read'
                 },
             ],
 

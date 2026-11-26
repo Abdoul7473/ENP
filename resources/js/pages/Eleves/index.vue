@@ -167,9 +167,12 @@
 
 <script>
 import AdminLayout from "../../layouts/AdminLayout.vue"
+import PictureInput from 'vue-picture-input'
+
 export default {
     components: {
-        AdminLayout
+        AdminLayout,
+        PictureInput
     },
     props: ["eleves", "id"],
     data() {

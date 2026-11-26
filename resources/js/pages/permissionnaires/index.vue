@@ -26,10 +26,10 @@
             </a>
         </template>
         <template v-slot:item.datedebut="{ item }">
-            {{ formatDate(item.date_debut) }}
+            {{ formatDate(item.debut) }}
         </template>
         <template v-slot:item.datefin="{ item }">
-            {{ formatDate(item.date_fin) }}
+            {{ formatDate(item.fin) }}
         </template>
         <template v-slot:item.perm="{ item }">
             {{ item.eleve.matricule }} {{ item.eleve.nom }} {{ item.eleve.prenom }}
@@ -40,9 +40,12 @@
             <v-toolbar dense dark color="primary" class="text-h6">Nouvelle Permission</v-toolbar>
             <div>
                 <v-card-text class="pt-4">
+                    <v-sheet class="pa-5">
+                        <v-switch v-model="form.type" inset label="Par heure" @click="ChangeParHeure(form.type)"></v-switch>
+                    </v-sheet>
                     <v-row>
                         <v-col cols="6">
-                            <TextField label="Date début" type="date" rules="required" name="Date début" v-model="form.date_debut" required outlined dense color="secondary" autocomplete="false"></TextField>
+                            <TextField label="Date" type="date" rules="required" name="Date" v-model="form.date_debut" required outlined dense color="secondary" autocomplete="false"></TextField>
                         </v-col>
                         <v-col cols="6">
                             <TextField label="Nombre de jour" type="number" :disabled="!form.date_debut" @input="Incremented(form.nombre_jour)" rules="required" name="Nombre de jour" v-model="form.nombre_jour" required outlined dense color="secondary" autocomplete="false"></TextField>
@@ -141,7 +144,7 @@ export default {
                 },
                 {
                     text: 'Nombre de jour',
-                    value: 'nombre_jour'
+                    value: 'nombre'
                 },
                 {
                     text: 'Heure de retour',
@@ -168,7 +171,8 @@ export default {
                 heure_arrive: '',
                 lieu: '',
                 motif: '',
-                eleve: null
+                eleve: null,
+                type : false
             }),
         }
 
@@ -218,9 +222,8 @@ export default {
 
             return `${day}/${month}/${year}`;
         },
-        progression(item) {
-            console.log(item);
-
+        ChangeParHeure(item) {
+           
         }
     },
     created() {

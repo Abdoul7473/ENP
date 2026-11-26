@@ -31,15 +31,19 @@
             
         }
 
-        .invitation-card {
-            width: 1%;
-            height: 40%;
-            background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-             border: 2px solid #e93b0b;
-            
-        }
+     .invitation-card {
+    position: relative;
+    width: 100%;
+    height: 35%;
+
+    background-image: url('arriere.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 16px;
+    overflow: hidden;
+}
 
         /* Bordure décorative */
        
@@ -223,74 +227,76 @@
                 flex: 0 0 100%;
             }
         }
+        .background {
+            top: 100;
+            left: 0;
+            width: 120%;
+            height: auto;
+            opacity: 0.4; /* Opacité de l'arrière-plan */
+            z-index: 0; /* Assurez-vous que l'arrière-plan est derrière le contenu */
+            background-position: center;
+            background-size: 500px;
+        }
     </style>
 </head>
 
 <body>
+    @forelse($cartes as $carte)
     
-        @forelse($cartes as $carte)
-            <div class="invitation-card">
-                <div style="display: flex;flex-wrap: wrap; margin: 0 -10px;">
+        <div class="invitation-card">
+            <div style="display: flex;flex-wrap: wrap; margin: 0 -10px;">
+                
+                <div>
+                    <img src="logo_pn.jpg" style="width: 80px; height:auto;">
+                </div>
+                <div style="width: 100%; height:auto; margin-top: -120px;  text-align: center;">
+                    <h5>
+                        <b><strong>Ministère de l'Intérieur</strong></b>
+                    </h5>
+                    <h5>
+                        <b><strong>DIRECTION GENERALE DE LA POLICE NATIONALE</strong></b>
+                    </h5>
+                    <h5>
+                        <b><strong>ECOLE NATIONALE DE POLICE ET DE LA FORMATION PERMANENTE</strong></b>
+                    </h5>
                     <div>
-                        <img src="logo_pn.jpg" style="width: 100px; height:auto;">
+                        <img src="logo_enp.png" style="width: 80px; height:auto; margin-top: -60px; margin-left: 90%;" alt="Logo">
                     </div>
-                    <div style="width: 100%; height:auto; margin-top: -120px;  text-align: center;">
+                    <br>
+                </div>
+                <p class="patronage" style="text-align: center;"> <b>
+                    SOUS LE HAUT PATRONAGE DE SON EXCELLENCE, MONSIEUR LE MINISTRE D'ETAT
+                    MINISTRE DE L'INTERIEUR DE LA SECURITE PUBLIQUE ET DE L'ADMINISTRATION DU TERRITOIRE</b>
+                </p>
 
-                        <b> <strong>REPUBLIQUE DU NIGER</strong> </b>
-                        <br>
-                        <i><strong>Fraternité-Travail-Progès</strong></i>
-                        <h5>
-                            <b><strong>Ministère de l'Intérieur, de la Sécurité <br> Publique et l'Administration du <br> Territoire</strong></b>
-                        </h5>
-                        <h5>
-                            <b><strong>DIRECTION GENERALE <br> DE LA POLICE NATIONALE</strong></b>
-                        </h5>
-                        <h5>
-                            <b><strong>DIRECTION DE L'ECOLE NATIONALE DE <br> POLICE ET DE LA FORMATION PERMANENTE</strong></b>
-                        </h5>
-                        <div>
-                            <img src="logo_enp.png" style="width: 100px; height:auto; margin-top: -160px; margin-left: 80%;" alt="Logo">
-                        </div>
-                        <br>
+                <p class="invitation-text" style="text-align: center;">
+                    Le Directeur Général de la Police Nationale, vous prie de bien vouloir honorer
+                    de votre présence à la cérémonie de présentation au drapeau des élèves policiers,
+                    promotion 2025
+                </p>
+                <!-- Date, QR Code, Heure -->
+                <div style="margin-left: 0%;">
+                    <div class="date-time">
+                        📅
+                        <span>19/09/2026</span>
                     </div>
-                    <p class="patronage">
-                        SOUS LE HAUT PATRONAGE DE SON EXCELLENCE, MONSIEUR LE MINISTRE D'ETAT,<br />
-                        MINISTRE DE L'INTERIEUR DE LA SECURITE PUBLIQUE ET DE L'ADMINISTRATION DU TERRITOIRE
-                    </p>
-
-                    <p class="invitation-text">
-                        Le Directeur Général de la Police Nationale, vous prie de bien vouloir honorer<br />
-                        de votre présence à la cérémonie de présentation au drapeau des élèves policiers,<br />
-                        promotion 2025
-                    </p>
-                    <!-- Date, QR Code, Heure -->
-                    <div class="info-row">
-                        <div class="info-col">
-                            <div class="date-time">
-                                <span class="icon">📅</span>
-                                <span>19/09/2026</span>
-                            </div>
-                        </div>
-                        <div class="info-col">
-                            <div class="qr-wrapper">
-                               
-                                                            <img  src="data:image/png;base64,{{ DNS2D::getBarcodePNG($carte['numero'], 'QRCODE', 6, 6, [0,0,0], [255,255,255]) }}">
-
-                            </div>
-                        </div>
-                        <div class="info-col">
-                            <div class="date-time">
-                                <span>08h:00</span>
-                                <span class="icon">🕐</span>
-                            </div>
-                        </div>
+                </div>
+                <div class="info-col">
+                    <div class="qr-wrapper">
+                        <img  src="data:image/png;base64,{{ DNS2D::getBarcodePNG($carte['numero'], 'QRCODE', 6, 6, [0,0,0], [255,255,255]) }}">
+                    </div>
+                </div>
+                <div class="info-col">
+                    <div class="date-time">
+                        <span>08h:00</span>
+                        <span class="icon">🕐</span>
                     </div>
                 </div>
             </div>
-            <br>
-        @empty
-            <p>Aucune carte disponible.</p>
-        @endforelse
-    
+        </div>
+        <br>
+    @empty
+        <p>Aucune carte disponible.</p>
+    @endforelse
 </body>
 </html>

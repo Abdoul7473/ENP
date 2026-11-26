@@ -252,7 +252,7 @@ class UserController extends Controller
             $request->session()->invalidate();
 
             $request->session()->regenerateToken();
-            return redirect()->route('connexionpage')->with('success', 'Votre mot de passe a été mis à jour avec succès');
+            return redirect()->route('/')->with('success', 'Votre mot de passe a été mis à jour avec succès');
             } else {
                 return redirect()->back()->with('error', "Vos deux mot de passe ne correspondesnt pas!");
             }

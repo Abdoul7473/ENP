@@ -12,13 +12,13 @@ class Perm extends Model
     protected $fillable = [
         'id',
         'eleve_id',
-        'date_debut',
-        'date_fin',
+        'debut',
+        'fin',
         'numero',
         'lieu',
         'motif',
         'heure_arrive',
-        'nombre_jour'
+        'nombre'
     ];
     public function eleve(): BelongsTo
     {

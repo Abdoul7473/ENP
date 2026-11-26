@@ -54,7 +54,9 @@ export default {
         headers: {},
         search: ""
     },
-    data: () => ({}),
+    data: () => ({
+        csrf : null,
+    }),
     mounted() {
         this.csrf = this.$page.props.csrf_token
     },

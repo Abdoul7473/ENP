@@ -26,9 +26,9 @@ class PermissionController extends Controller
     }
     public function store(Request $request){
         $perm = Perm::create([
-            'date_debut' => $request->date_debut,
-            'date_fin' => $request->date_fin,
-            'nombre_jour' => $request->nombre_jour,
+            'debut' => $request->date_debut,
+            'fin' => $request->date_fin,
+            'nombre' => $request->nombre_jour,
             'heure_arrive' => $request->heure_arrive,
             'lieu' => $request->lieu,
             'motif' => $request->motif,

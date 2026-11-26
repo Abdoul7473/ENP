@@ -195,22 +195,22 @@
                         <h6 class="card-title">
                         @if($row->compagnie->corp->id == 4)
                             <strong class="cas" style="color: #F10909FF; margin-top: 80px;" >
-                                élève {{ $row->compagnie->corp->nom }} de police
+                                élève {{ $row->compagnie->corp->nom }}
                             </strong>
                         @endif
                         @if($row->compagnie->corp->id == 3)
                             <strong class="cas" style="color: rgb(5, 5, 5); margin-top: 80px;">
-                                élève {{ $row->compagnie->corp->nom }} de police
+                                élève {{ $row->compagnie->corp->nom }}
                             </strong>
                         @endif
                         @if($row->compagnie->corp->id == 2)
                             <strong class="cas" style="color: rgb(19, 203, 13); margin-top: 80px;">
-                                élève {{ $row->compagnie->corp->nom }} de police
+                                élève {{ $row->compagnie->corp->nom }}
                             </strong>
                         @endif
                         @if($row->compagnie->corp->id == 1)
                             <strong class="cas" style="color: rgb(21, 205, 212); margin-top: 80px;">
-                                élève {{ $row->compagnie->corp->nom }} de police
+                                élève {{ $row->compagnie->corp->nom }}
                             </strong>
                         @endif
                         </h6>

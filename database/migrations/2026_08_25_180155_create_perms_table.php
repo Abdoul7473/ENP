@@ -16,9 +16,10 @@ class CreatePermsTable extends Migration
         Schema::create('perms', function (Blueprint $table) {
             $table->id();
             $table->string('numero')->nullable();
-            $table->integer('nombre_jour')->nullable();
-            $table->date('date_debut')->nullable();
-            $table->date('date_fin')->nullable();
+            $table->boolean('statut')->nullable();
+            $table->integer('nombre')->nullable();
+            $table->string('debut')->nullable();
+            $table->string('fin')->nullable();
             $table->string('heure_arrive')->nullable();
             $table->string('motif')->nullable();
             $table->string('lieu')->nullable();
